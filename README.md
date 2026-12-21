@@ -1,4 +1,5 @@
 <h1 align="center">VetAI</h1>
+<p align="center"><a href="README_RU.md">Русская версия</a></p>
 <p align="center"><strong>From a structured veterinary exam to an explainable differential.</strong></p>
 <p align="center">A clinical decision support research prototype · Rosbiotech University startup</p>
 
@@ -107,6 +108,18 @@ docker run --rm --gpus all vet-ai-image python benchmark.py
 | **Mobile Node:** i5-2520M / 4GB ddr3 1333 (No GPU) | **CPU (AVX)** | **25.8865 ms** | **1467 ms** | Not stable in CPU fallback |
 
 The team reports mixed precision on tested Ampere/Turing GPUs, retaining float32 where needed, a **2.4×** CPU inference gain in the tested native Linux setup over WSL2, and an export strategy that omits optimizer graphs (`include_optimizer=False`) to improve portability. These are configuration-specific observations, not guarantees.
+
+### Apple M2 benchmark (macOS, CPU only)
+
+Measured on **Apple M2, 8 GB RAM, macOS 27.3 (arm64)**, using the release weights for v0.4.1-alpha, the unmodified inference/API code at [`b43dfd8`](https://github.com/efrom-K/VetAI/tree/b43dfd866496638424c2df24e343412b9c67a8ea), Python 3.10.22, and `tensorflow-macos==2.11.0`. No Metal, Docker, or Rosetta.
+
+| Workload | Measured runs | Median | p95 |
+| --- | ---: | ---: | ---: |
+| Model, batch of 1,024 synthetic vectors | 30 | 27.84 ms per batch | 30.23 ms per batch |
+| Model, one synthetic vector | 100 | 16.28 ms | 19.47 ms |
+| HTTP `POST /predict`, one case over loopback | 100 | 22.01 ms | 23.36 ms |
+
+The benchmark uses fixed-seed synthetic model inputs and a synthetic API payload, with 5 warm-up runs for the batch and 10 for each single-case test. The loopback measurement includes preprocessing, inference, and JSON response; all 100 measured requests returned HTTP 200 and three hypotheses. Batch time is not interactive latency. These are warm sequential measurements, not cold-start, browser/SHAP, clinical accuracy, or a head-to-head comparison with CUDA results above.
 
 ## System requirements
 
