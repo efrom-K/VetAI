@@ -106,6 +106,7 @@ docker run --rm --gpus all vet-ai-image python benchmark.py
 | **Mobile Node:** i7-8650u / 16GB ddr4 2400 (No GPU) | **CPU (AVX2/FMA)** | **4.4691 ms**| **276 ms** | Stable CPU fallback |
 | **Mobile Node:** r7-4700u / 16GB ddr4 3200 (No GPU) | **CPU (AVX2/FMA)** | **4.2431 ms**| **238 ms** | Stable CPU fallback |
 | **Mobile Node:** i5-2520M / 4GB ddr3 1333 (No GPU) | **CPU (AVX)** | **25.8865 ms** | **1467 ms** | Not stable in CPU fallback |
+| **Apple M2, 8 GB (native macOS)** | **CPU (arm64, optimized)** | **0.0109 ms/item** (batch of 1,024) | **3.15 ms** (loopback HTTP) | Warm median; API only, not UI |
 
 The team reports mixed precision on tested Ampere/Turing GPUs, retaining float32 where needed, a **2.4×** CPU inference gain in the tested native Linux setup over WSL2, and an export strategy that omits optimizer graphs (`include_optimizer=False`) to improve portability. These are configuration-specific observations, not guarantees.
 
@@ -120,6 +121,20 @@ Measured on **Apple M2, 8 GB RAM, macOS 27.3 (arm64)**, using the release weight
 | HTTP `POST /predict`, one case over loopback | 100 | 22.01 ms | 23.36 ms |
 
 The benchmark uses fixed-seed synthetic model inputs and a synthetic API payload, with 5 warm-up runs for the batch and 10 for each single-case test. The loopback measurement includes preprocessing, inference, and JSON response; all 100 measured requests returned HTTP 200 and three hypotheses. Batch time is not interactive latency. These are warm sequential measurements, not cold-start, browser/SHAP, clinical accuracy, or a head-to-head comparison with CUDA results above.
+
+#### Optimized Apple M2 path: paired A/B
+
+The native arm64 API reuses one TensorFlow forward graph instead of calling Keras `model.predict()` for every dense request. Model weights, preprocessing, score rounding, and response format are unchanged. `VETAI_INFERENCE=auto` selects the graph on native Apple Silicon and keeps the original runner on other platforms. Set `VETAI_INFERENCE=legacy` to opt out.
+
+| Workload | Runs per mode | Original: median / p95 | Optimized: median / p95 |
+| --- | ---: | ---: | ---: |
+| Model: batch of 1,024 | 30 | 28.96 / 39.21 ms | **11.13 / 13.53 ms** |
+| Model: one vector | 100 | 20.18 / 38.70 ms | **0.71 / 1.13 ms** |
+| Loopback HTTP POST /predict | 100 | 22.81 / 29.68 ms | **3.15 / 3.99 ms** |
+
+Same Mac, runtime, release weights, and synthetic inputs; A/B order alternated after warm-up. Core scores matched exactly for both tested shapes, and all 42 API fixtures returned identical top-three labels, order, and rounded scores. Malformed input still returned HTTP 422. The hardware table shows batch-derived per-item time and loopback HTTP time, not UI latency. Cold startup, Streamlit/SHAP, GPU, and concurrent load were not measured.
+
+**Reproduce on macOS arm64:** in a Python 3.10 virtual environment, install `tensorflow-macos==2.11.0 numpy==1.24.4 pandas==2.0.3 scikit-learn==1.3.2 joblib==1.3.2 fastapi==0.162.5 uvicorn==0.54.0`, then run `python benchmark_inference.py` from the repository root with the release weights in place. To start only the native API, use `python -m uvicorn api:app --host 127.0.0.1 --port 8000`. These commands are for authorized evaluation.
 
 ## System requirements
 

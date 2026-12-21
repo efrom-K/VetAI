@@ -7,6 +7,7 @@ if not hasattr(np, 'int'):
     np.int = int
 import pandas as pd
 from typing import Dict, List
+from inference import InferenceRunner
 
 # --- ИНИЦИАЛИЗАЦИЯ ---
 app = FastAPI(
@@ -26,6 +27,7 @@ try:
     preprocessor = joblib.load(PREPROCESSOR_PATH)
     label_encoder = joblib.load(ENCODER_PATH)
     training_features = joblib.load(FEATURES_PATH)
+    runner = InferenceRunner(model)
 except Exception as e:
     print(f"Критическая ошибка загрузки: {e}")
     # В реальности тут лучше остановить запуск, но для примера оставим так
@@ -64,7 +66,7 @@ async def predict(request: DiagnosticRequest):
         processed_input = preprocessor.transform(input_df)
         
         # 4. Предсказание
-        predictions_proba = model.predict(processed_input, verbose=0)[0]
+        predictions_proba = runner.scores(processed_input)[0]
         
         # 5. Берем ТОП-3 результата
         top_indices = predictions_proba.argsort()[-3:][::-1]
