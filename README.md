@@ -1,128 +1,63 @@
-# 🐾 VetAI | Clinical Decision Support System (CDSS)
-
-**Official Version:** `0.4.1-alpha` | **Neural Kernel:** `v15_opt (TensorFlow-Powered/Optimized)`  
-**Academic Partner:** [Rosbiotech University] | **Project Status:** University Startup
-
----
-
-## 📋 Overview
-**VetAI** is a high-tech ecosystem for predictive analytics in veterinary medicine. We are developing a "smart core" trained on millions of synthesized and real clinical cases to provide veterinarians with a precise diagnostic vector.
-
-The **Neural Kernel v15_opt** utilizes a hybrid architecture: a combination of Deep Learning neural networks based on TensorFlow and gradient boosting methods for tabular data interpretation.
-
----
-
-## 👥 Core Team & Authorship
-
-The VetAI project is the result of a synergy between advanced software development and evidence-based veterinary medicine.
-
-### **Efim D. Romanchenko**
-**Role:** Chief Technology Officer (CTO) & Lead System Architect, Full-Stack Engineer, ML Architect.
-* **Contribution:** Design and implementation of the full-cycle system architecture. 
-* **Engineering:** Development of the v15_opt neural kernel, creation of a custom data preprocessor, design of microservice architecture (Backend/Frontend), and deployment infrastructure.
-* **Expertise:** System integration, neural network optimization for high-load tasks, and Deep Learning model architecture.
-
-### **Ilya A. Svechnikov**
-**Role:** Chief Medical Officer (CMO) & Domain Expert (DVM), Veterinary Expert, Medical Data Scientist.
-* **Contribution:** Scientific leadership and formation of the project's fundamental knowledge base. 
-* **Data Science:** Collection, verification, and structuring of clinical data. Development of unique medical parsing algorithms based on fundamental veterinary literature.
-* **Expertise:** Practicing veterinarian. Expert in differential diagnosis and dataset curation for clinical expert systems.
-
----
-
-## 📊 Dataset: Expert-Curated Medical Data
-
-One of VetAI's primary innovations is its Data-Origin. Unlike models trained on unstructured "open-source" data, our kernel is based on:
-
-1. **Expert Synthesis:** A database developed over time by practicing clinicians.
-2. **Clinical Accuracy:** Every pattern in DISEASE_PROFILES has been verified against evidence-based medicine protocols.
-3. **Structured Knowledge:** Transformation of years of clinical experience into machine-readable CSV matrices, accounting for the finest nuances of pathophysiology.
-
----
-
-## 🛠 Technology Stack & Infrastructure
-The project is packaged in a high-performance environment to ensure stability and scalability.
-
-### Model Environment (Dockerized)
-We utilize a specialized stack for GPU acceleration, enabling inference within milliseconds.
-* **Base Image:** `tensorflow/tensorflow:2.11.0-gpu`
-* **Core Engine:** TensorFlow 2.11.0 + Keras
-* **Explainability (XAI):** `SHAP` (SHapley Additive exPlanations) to interpret model decision-making.
-* **Deployment:** Flask + Gunicorn for the API layer, Streamlit for the frontend demo.
-
----
-
-## 🔬 Architecture: Neural Kernel v15
-The v15 architecture is built on the Biologically Constrained ML principle.
-
-1. **Feature Engineering & Latent Space** The model processes over 200 input parameters, including sparse categorical data (One-Hot Encoded). The use of protobuf==3.20.0 ensures fast data serialization between system components.
-
-2. **Explainable AI (SHAP)** Argumentation is as vital as the result in veterinary medicine. SHAP integration allows for visual representation of each symptom's contribution:
-   * *Example: The model highlights that "Enlarged Abdomen" added +40% to GDV probability, while "Normal Temperature" decreased infection probability by 15%.*
-
-3. **Data Synthesis Protocol** Training is performed on a dataset of 1,500,000 records, based on proprietary medical profiles hand-curated by Ilya Svechnikov. This allows the model to identify rare pathologies that a doctor might encounter only once a decade.
-
----
-
-## 💻 System Components & UI
-
-VetAI is divided into two independent layers interacting via a RESTful API, allowing Backend scaling independently from the interface.
-
-### 🎨 Frontend (UI Layer)
-The UI is implemented as a high-load web application providing cross-platform access for clinicians.
-
-* **Stack:** Streamlit / React-lite
-* **Features:**
-    * Interactive anamnesis collection with dynamic validation.
-    * Real-time diagnostic vector visualization.
-    * **XAI Dashboard:** Embedded SHAP value charts for diagnostic justification.
+<h1 align="center">VetAI</h1>
+<p align="center"><strong>From a structured veterinary exam to an explainable differential.</strong></p>
+<p align="center">A clinical decision support research prototype · Rosbiotech University startup</p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/a97f57de-9f8b-4a93-9806-1886699ba07e" alt="VetAI Demo UI" width="900">
-  <br>
-  <i>Интерфейс системы Neural Kernel v15 в режиме диагностической сессии</i>
+  <a href="https://github.com/efrom-K/VetAI/releases/tag/v0.4.1-alpha"><img alt="Version 0.4.1 alpha" src="https://img.shields.io/badge/Release-0.4.1%20alpha-24756A?style=flat-square"></a>
+  <a href="#model-and-data"><img alt="Neural Kernel v15_opt" src="https://img.shields.io/badge/Kernel-v15__opt-314B67?style=flat-square"></a>
+  <a href="requirements.txt"><img alt="TensorFlow 2.11" src="https://img.shields.io/badge/TensorFlow-2.11-F39B38?style=flat-square&amp;logo=tensorflow&amp;logoColor=white"></a>
+  <a href="api.py"><img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-087D6B?style=flat-square&amp;logo=fastapi&amp;logoColor=white"></a>
+  <a href="app.py"><img alt="Streamlit demo" src="https://img.shields.io/badge/Demo-Streamlit-A53D4B?style=flat-square&amp;logo=streamlit&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="Source available for review" src="https://img.shields.io/badge/Source-Available%20for%20review-535D6D?style=flat-square"></a>
 </p>
 
-### ⚙️ Backend (Inference Engine)
-The mathematical "heart" of the system, responsible for high-performance computing and neural kernel operations.
+<p align="center"><a href="#demo">Demo</a> · <a href="#model-and-data">Model &amp; data</a> · <a href="#api">API</a> · <a href="#local-evaluation">Local evaluation</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#team">Team</a></p>
 
-* **Stack:** Python 3.9+ / Flask / Gunicorn
-* **Architecture:**
-    * **Preprocessing Pipeline:** Automatic input normalization and sparse matrix handling.
-    * **Inference Engine:** Asynchronous TensorFlow model execution using CUDA cores.
-    * **API Layer:** Standardized JSON/Protobuf data exchange.
-* **Optimization:** Multi-threaded Gunicorn implementation for parallel request handling.
+> **Research alpha. Not for clinical use.** VetAI ranks model hypotheses for review. Its scores and explanations do not establish a diagnosis, replace a veterinarian, or demonstrate clinical validity.
 
----
+## Demo
 
-## 📄 Reporting tools
+VetAI brings the case history, exam findings, ranked hypotheses, and a printable record into one workflow. The current demo interface is in Russian.
 
-An integrated veterinary protocol generation module allows for instant conversion of analysis results into print-ready documents.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a97f57de-9f8b-4a93-9806-1886699ba07e" alt="Russian-language VetAI v15 diagnostic session interface" width="900">
+  <br>
+  <em>Neural Kernel v15 demo during a structured case review.</em>
+</p>
 
-### Key Features:
-* **Automated Generation:** Protocols include diagnosis, calculated probability, full anamnesis, and identified symptoms.
-* **Multilingual Support:** DejaVuSans fonts ensure correct Cyrillic/International text rendering.
-* **Modular Architecture:** PDF logic is isolated in pdf_generator.py, allowing for:
-    * UI/Report redesign without touching neural network code.
-    * Scalability for various formats (A4, mobile receipts, etc.).
+| Step | What VetAI does |
+| --- | --- |
+| **Capture** | Collects structured anamnesis, exam findings, and selected symptoms. |
+| **Rank** | Encodes the findings and returns an ordered list of hypotheses; the API currently returns the top three. |
+| **Explain** | Uses SHAP in the demo to show which input features moved a model score up or down. Attribution is not a causal explanation, and the score is not a validated clinical probability. |
+| **Export** | Creates an A4 PDF protocol with case history, exam findings, selected symptoms, the leading result and an alternative. The [FPDF generator](pdf_generator.py) returns bytes in memory and uses DejaVu Sans for Cyrillic. |
 
-### Technical Export Stack:
-* **FPDF2:** High-speed PDF generation library for Python.
-* **Byte-streaming:** Documents are generated on-the-fly in RAM and delivered to the user without temporary server files, enhancing security and performance.
+## Model and data
 
----
+**Neural Kernel v15_opt** uses TensorFlow 2.11 and Keras. The project explores a hybrid approach to veterinary tabular data, including gradient boosting, but the inference path exposed by this repository loads the Keras model. The pipeline aligns the case with the training feature order, applies the fitted preprocessor, and decodes the predicted labels. The project reports more than 200 input features, including one-hot encoded categories.
 
-## 📡 RESTful API Interface
+The project's documented training approach combines clinician-curated knowledge and synthetic cases. The team reports a v15 training corpus of **1.5 million records generated from structured disease profiles**. The project describes clinician review of those profiles against veterinary references and conversion to machine-readable training tables. Corpus size and review of profiles are not substitutes for independent clinical validation; the number of real cases and external-cohort results are not established in this README.
 
-VetAI provides a standardized FastAPI-based interface implementing a "Model-as-a-Service" (MaaS) architecture.
+```mermaid
+flowchart LR
+    A["Structured findings"] --> B["Aligned features and fitted preprocessor"]
+    B --> C["TensorFlow / Keras v15_opt"]
+    C --> D["Ranked hypotheses"]
+    D --> E["FastAPI: JSON"]
+    D --> F["Streamlit: review, SHAP, PDF"]
+```
 
-| Method | Endpoint | Description |
-|:---|:---|:---|
-| **GET** | / | Health-check: service status and model version monitoring. |
-| **POST** | /predict | Inference: symptom vector processing and Top-N diagnosis return. |
-| **GET** | /docs | Interactive Swagger UI documentation. |
+Earlier design notes referenced Flask/Gunicorn, React-lite, and Protobuf 3.20. The checked-in demo starts **FastAPI/Uvicorn + Streamlit** and exposes **JSON**. The interface and API have separate entry points, although the supplied Compose configuration runs them together.
 
-### Integration Example (Payload):
+## API
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| GET | `/` | Service status and a model version label. This route alone does not verify the model artifacts loaded. |
+| POST | `/predict` | `top_diagnoses`: up to three labels with model scores in the `probability` field. |
+| GET | `/docs` | Interactive OpenAPI documentation (Swagger UI). |
+
+Send a `symptoms` object whose keys use the artifact's feature names and values are integer indicators. This synthetic payload illustrates the format, not a medical recommendation:
 
 ```json
 {
@@ -133,85 +68,51 @@ VetAI provides a standardized FastAPI-based interface implementing a "Model-as-a
     "Рвота_тащековая": 1
   }
 }
-
 ```
 
----
+## Local evaluation
 
-## 🚀 Deployment & Development
-### Local Setup via Docker
+For authorized technical evaluation only, with synthetic records. Use Docker on an x86-64 system. Before building, download **`full_neural_network_model_v15_opt.h5`** from the [v0.4.1-alpha release](https://github.com/efrom-K/VetAI/releases/tag/v0.4.1-alpha) and place it in the repository root alongside the bundled `full_preprocessor_v15.pkl`, `full_label_encoder_v15.pkl`, and `full_feature_names_v15.pkl`. Use only trusted model and pickle files.
 
 ```bash
-# Build image
-docker build -t vet-ai-image . --no-cache
-
-# Run (CPU Accelerated) APP+API
-docker run -it -p 8501:8501 -p 8000:8000 --rm `
-    -v "${pwd}:/app" `
-    vet-ai-image `
-    sh -c "uvicorn api:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.port 8501"
-
-# Run (GPU Accelerated) APP+API
-docker run --gpus all -it -p 8501:8501 -p 8000:8000 --rm `
-    -v "${pwd}:/app" `
-    vet-ai-image `
-    sh -c "uvicorn api:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.port 8501"
-
-# Run benchmark
-docker run --gpus all --rm -v ${pwd}:/app vet-ai-image python benchmark.py
-
+docker build -t vet-ai-image .
+docker run --rm -it \
+  -p 127.0.0.1:8501:8501 -p 127.0.0.1:8000:8000 \
+  vet-ai-image sh -c 'uvicorn api:app --host 0.0.0.0 --port 8000 & streamlit run app.py --server.address 0.0.0.0 --server.port 8501'
 ```
 
-**Download the weight file from the Releases section and place it in the root folder.**
+- **Demo:** `http://localhost:8501`. **API reference:** `http://localhost:8000/docs`.
+- **GPU:** With a compatible NVIDIA driver and NVIDIA Container Toolkit, add `--gpus all` immediately after `docker run`. Omit it for CPU fallback. The [Dockerfile](Dockerfile) uses an NVIDIA-capable TensorFlow 2.11 base image either way.
+- **Compose and CD:** The [Compose file](docker-compose.yml) starts both processes. For a local-only run, bind both ports to loopback as in the command above. The existing [GitHub Actions workflow](.github/workflows/deploy.yml) builds and restarts the Compose service on a self-hosted runner. Kubernetes is a deployment direction, not the checked-in deployment workflow.
 
-### CI/CD Pipeline
-Ready for **Kubernetes (K8s)**. 
+## Benchmarks
 
----
+**Reported project figures:** precision **0.94+**, recall **0.91+**. The published figures are development results; the evaluation cohort, split, and external validation necessary to interpret them clinically are not documented here. Latency is hardware- and workload-dependent.
 
-## 📊 Scientific Methodology
+The [benchmark script](benchmark.py) warms up the model, then measures a 1,024-item synthetic batch. Per-item batch time is not the same as end-to-end single-request latency.
 
-* **Precision:** `0.94+`
-* **Recall:** `0.91+`
-* **Core Inference Latency:** `0.0695ms` (For Nvidia 30-series)
-* **End-to-End System Latency:** `58ms` 
+```bash
+docker run --rm --gpus all vet-ai-image python benchmark.py
+```
 
----
+### Hardware results
 
-## 📊 Performance & Hardware Validation
-
-Technical verification of the v15_opt kernel shows a direct correlation between hardware and diagnostic hypothesis speed.
-
-| Hardware Configuration | Compute module | Core Inference Latency (мс) | End-to-End System Latency (мс) | Status |
+| Hardware Configuration | Compute module | Core Inference Latency (ms) | End-to-End System Latency (ms) | Status |
 |:---|:---|:---|:---|:---|
-| **Workstation:** i5-11400f / 16GB ddr4 3200/ **NVIDIA RTX 3060 12GB GDDR6** | **GPU (CUDA)** |**0.0695 ms**| **58 ms** | **Real-time:** |
-| **Workstation:** i5-13400f / 32GB ddr4 3200 / **NVIDIA RTX 4060 8GB GDDR6** | **GPU (CUDA)** | **0.0423 ms**| **45 ms** | **Real-time:** |
-| **Mobile Workstation:** r5-3550h / 32GB ddr4 2400 / **NVIDIA GTX 1650 4GB GDDR5** | **GPU (CUDA)** | **0.0990 ms**| **93 ms** | **Real-time:** |
-| **Mobile Node:** i7-8650u / 16GB ddr4 2400 (No GPU) | **CPU (AVX2/FMA)** | **4.4691 ms**| **276 ms** | **Stable (Fallback mode):** |
-| **Mobile Node:** r7-4700u / 16GB ddr4 3200 (No GPU) | **CPU (AVX2/FMA)** | **4.2431 ms**| **238 ms** | **Stable (Fallback mode):** |
-| **Mobile Node:** i5-2520M / 4GB ddr3 1333 (No GPU) | **CPU (AVX)** | **25.8865 ms** | **1467 ms** | **Not stable (Fallback mode):** |
+| **Workstation:** i5-11400f / 16GB ddr4 3200/ **NVIDIA RTX 3060 12GB GDDR6** | **GPU (CUDA)** |**0.0695 ms**| **58 ms** | Real-time |
+| **Workstation:** i5-13400f / 32GB ddr4 3200 / **NVIDIA RTX 4060 8GB GDDR6** | **GPU (CUDA)** | **0.0423 ms**| **45 ms** | Real-time |
+| **Mobile Workstation:** r5-3550h / 32GB ddr4 2400 / **NVIDIA GTX 1650 4GB GDDR5** | **GPU (CUDA)** | **0.0990 ms**| **93 ms** | Real-time |
+| **Mobile Node:** i7-8650u / 16GB ddr4 2400 (No GPU) | **CPU (AVX2/FMA)** | **4.4691 ms**| **276 ms** | Stable CPU fallback |
+| **Mobile Node:** r7-4700u / 16GB ddr4 3200 (No GPU) | **CPU (AVX2/FMA)** | **4.2431 ms**| **238 ms** | Stable CPU fallback |
+| **Mobile Node:** i5-2520M / 4GB ddr3 1333 (No GPU) | **CPU (AVX)** | **25.8865 ms** | **1467 ms** | Not stable in CPU fallback |
 
----
+The team reports mixed precision on tested Ampere/Turing GPUs, retaining float32 where needed, a **2.4×** CPU inference gain in the tested native Linux setup over WSL2, and an export strategy that omits optimizer graphs (`include_optimizer=False`) to improve portability. These are configuration-specific observations, not guarantees.
 
-## 🛠 Engineering & Performance Optimization
+## System requirements
 
-### 1. Mixed Precision Computing
+The following are the original planning targets, not guaranteed response times. Compare them with the hardware results above.
 
-Enabled for NVIDIA Ampere/Turing architectures. Critical nodes remain in float32 for numerical stability, while tensor operations run in float16.
-
-### 2. Runtime Efficiency
-
-Native Linux environments demonstrate a 2.4x performance boost over WSL2 for CPU-based inference.
-
-### 3. Serialization Refactoring
-
-Switched to a persistence strategy that excludes optimizer graphs (include_optimizer=False) to ensure cross-version compatibility.
-
----
-
-## 🖥️ System Requirements Specification
-
-### 1. Minimum requirements
+### Minimum requirements
 
 | Component | Local Station (Client) | Server (Standard Server) |
 | :--- | :--- | :--- |
@@ -221,7 +122,7 @@ Switched to a persistence strategy that excludes optimizer graphs (include_optim
 | **VRAM** | — | 12 GB GDDR6 |
 | **Latency** | ~200 - 300 ms | ~30 - 50 ms |
 
-### 2. Recommended requirements
+### Recommended requirements
 
 | Component | Local Station (High-end) | Server (Enterprise) |
 | :--- | :--- | :--- |
@@ -231,22 +132,30 @@ Switched to a persistence strategy that excludes optimizer graphs (include_optim
 | **VRAM** | **4 GB GDDR5** | **12 GB+ GDDR6X** |
 | **Latency** | ~30 - 45 ms | **< 10 ms** |
 
-### 🛠 Software
+### Software
 * **Windows:** 10/11 (64-bit) + **WSL2** (Windows Subsystem for Linux).
-* **Linux:** Ubuntu 20.04 LTS / 22.04 LTS (reccomended).
-* **Drivers:** NVIDIA Game Ready / Studio Driver with **CUDA 11.8+** and **cuDNN**.
+* **Linux:** Ubuntu 20.04 LTS / 22.04 LTS (recommended).
+* **Drivers:** NVIDIA Game Ready / Studio Driver with **CUDA 11.8+** and **cuDNN** in the original environment notes; validate compatibility against the pinned container image and the host driver before enabling GPU access.
 * **Architecture:** x86_64 (AVX2 supported).
 
----
-### Roadmap
-* **[ ]** QA refactoring
-* **[ ]** system tests in clinical setup
-* **[ ]** API integration tests
-* **[ ]** API benchmark
----
+## Team
 
-## 📬 Contacts & Scale-up
-VetAI is actively seeking partnerships with veterinary clinics for pilot implementation.
+**Academic affiliation:** Rosbiotech University. **Project status:** university startup.
 
-* **University Supervisor:** [Rosbiotech Team]
-* **Version:** 0.4.1 Alpha (Not for clinical use yet)
+| Contributor | Role and contribution |
+| --- | --- |
+| **Efim D. Romanchenko** | CTO, lead systems architect, full-stack engineer, and ML architect. Designed the system, implemented the v15_opt kernel and preprocessing pipeline, and built the UI/API architecture, integration, and deployment. |
+| **Ilya A. Svechnikov** | CMO, DVM, and medical data scientist. Leads the veterinary work, builds and reviews the clinical knowledge base, curates datasets, and develops medical parsing methods grounded in veterinary literature and differential diagnosis. |
+
+## Roadmap and contacts
+
+- [ ] Refactor QA coverage
+- [ ] Conduct system tests in a supervised clinical setup
+- [ ] Add API integration tests
+- [ ] Benchmark the API independently of core inference
+
+The project is interested in partnerships with veterinary clinics for supervised pilot evaluation. **University supervision:** Rosbiotech team. For project or pilot inquiries, see the [maintainer profile](https://github.com/efrom-K). The current version remains an alpha, not a clinical deployment.
+
+## License
+
+The source is public for review. See the [project license](LICENSE) for permissions and restrictions. Both named rights holders and the existing terms remain unchanged.
