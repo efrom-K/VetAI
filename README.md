@@ -201,3 +201,5 @@ The project is interested in partnerships with veterinary clinics for supervised
 The source is public for review. See the [project license](LICENSE) for permissions and restrictions. Both named rights holders and the existing terms remain unchanged.
 
 [Independent Ohio cohort: external observer-rating transfer test, errors and limitations](docs/ohio-rating-transfer.md).
+
+[Exploratory phase correction on the previously viewed Ohio cohort](docs/ohio-calibration-results.md): dog-equal MAE 12.82 → 9.10, but phase-only median 9.19; 0/39 estimates met the prespecified engineering precision gate. Not clinical validation.
