@@ -26,6 +26,8 @@ The [expanded academic survey](docs/veterinary-data-survey.md) identifies strong
 
 A separate [offline note-privacy prototype](docs/peteval-privacy-research.md) now measures candidate identifier masking using synthetic veterinary notes, with an adapter designed from the PetEVAL paper. It has not been evaluated on the gated PetEVAL records and is not an anonymity guarantee. No working model or UI changes.
 
+On an open real canine research cohort, a separate [severity-rating experiment](docs/dogpain-rating-research.md) used 557 observations from 181 dogs and a patient-disjoint holdout (37 dogs). MAE decreased from 15.79 to 14.33 on the recorded 0–100 rating (~9.2%), but large uncertainty and poor performance on low ratings rule out clinical use. No diagnostic model or working UI change.
+
 ## Demo
 
 VetAI brings the case history, exam findings, ranked hypotheses, and a printable record into one workflow. The current demo interface is in Russian.

@@ -55,3 +55,5 @@ In these deterministic 80/20 comparisons, 82–96% of the test subjects in the o
 For existing v15, pursue the urogenital case series only after its file, outcome definition, input chronology and patient grouping are available; even a successful mapping would be subset-only. Larger cohorts need appropriate access agreements. For a useful immediate extension, consider a **separate, non-diagnostic note-de-identification benchmark** on PetEVAL once access is authorized. Use its published clinic partitions unchanged, fit on training only, compare a deterministic local text-processing baseline against a small CPU NER model, tune on development only, then evaluate held-out span precision/recall/F1 and missed identifiers. Never send clinical notes to a public kernel. A research text-processing result cannot validate v15's disease ranking, and no notes are imported automatically into the working model.
 
 No Kaggle compute was needed for this audit; no model, weights or public notebook changed.
+
+**Follow-up:** [recorded-severity experiment on real dog groups](dogpain-rating-research.md), with explicit limits and no diagnosis training.
