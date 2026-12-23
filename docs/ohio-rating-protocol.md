@@ -1,0 +1,9 @@
+# Frozen protocol: transfer of a recorded observer rating, not a diagnosis
+
+Before inspecting individual Ohio values or running models, fix the following.
+This is a repository-local protocol, not an externally preregistered study.
+Source: Hettlich BF, Cook L, London C, Fosgate GT (2017), [Ohio State, S1 Data](https://doi.org/10.1371/journal.pone.0172822.s005), [PLOS ONE article](https://doi.org/10.1371/journal.pone.0172822). This 20-dog trial is geographically and temporally separate from the Bern study. Compare source-like ratings, not surgical methods or v15 diagnoses.
+
+- Refit the exact existing fixed ridge (alpha 10) and dog-weighted constant on the original 108 Bern training dogs, with original preprocessing, training weights and clipping. The original 36 calibration dogs may supply the previously specified subject-maximum 90% radius. Do not fit on the old Bern holdout, compare its outcomes again, select an external threshold, or change parameters based on Ohio.
+- Read Ohio ID, sex, weight (kg), preoperative and day-1 VAS only. Sex codes 1,3 male; 2,4 female. Convert Ohio 0–10 to 0–100 by ×10; map pre-op to preoperative, day 1 to postoperative. Use both observations when nonmissing, report denominators; do not impute reference outcomes. Other days excluded a priori to avoid confounding postoperative context with recovery over time. Do not use any rating as a predictor.
+- Primary metric: dog-equal MAE in points over available observations, baseline and fixed ridge. Report paired difference with 2,000 dog bootstrap replicates, seed 20261223, and number of dogs improved/tied/worse; report visit-specific descriptive error and signed bias (predicted minus recorded). Evaluate existing Bern interval with simultaneous coverage of all observed visits per dog and width. A simple transfer probe, not proof the two instruments measure identical quantities. Report missingness and do not emit IDs, individual outputs, raw records or model files.
