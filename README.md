@@ -16,9 +16,9 @@
 
 > **Research alpha. Not for clinical use.** VetAI ranks model hypotheses for review. Its scores and explanations do not establish a diagnosis, replace a veterinarian, or demonstrate clinical validity.
 
-### External validation: Kaggle
+### External data research · completed checkpoint
 
-Five public veterinary datasets were screened. The two closest CSVs (10,000 and 431 records) do not provide both verified diagnoses and independent patient/source groups. We did **not** retrain v15 or report clinical accuracy from them. The optional `POST /research/preflight` checks whether input fields map to v15 before a research import; it does not predict. See the [audit, exact CSV hashes and reproduction commands](docs/kaggle-external-audit.md).
+Five public veterinary datasets were screened in the initial pass; the expanded survey covers 20 sources in total. The two closest CSVs (10,000 and 431 records) do not provide both verified diagnoses and independent patient/source groups. We did **not** retrain v15 or report clinical accuracy from them. The optional research-branch-only `POST /research/preflight` checks whether input fields map to v15 before a research import; it does not predict. See the [audit, exact CSV hashes and reproduction commands](docs/kaggle-external-audit.md).
 
 On 23 December the release API was retested on an M2 CPU: **2.51 ms median / 2.84 ms p95** over loopback (100 calls, graph path; 18.77 / 19.86 ms legacy). All 42 synthetic parity fixtures matched. This reproduces the existing speed optimization; it is not an accuracy gain from Kaggle.
 
@@ -27,6 +27,12 @@ The [expanded academic survey](docs/veterinary-data-survey.md) identifies strong
 A separate [offline note-privacy prototype](docs/peteval-privacy-research.md) now measures candidate identifier masking using synthetic veterinary notes, with an adapter designed from the PetEVAL paper. It has not been evaluated on the gated PetEVAL records and is not an anonymity guarantee. No working model or UI changes.
 
 On an open real canine research cohort, a separate [severity-rating experiment](docs/dogpain-rating-research.md) used 557 observations from 181 dogs and a patient-disjoint holdout (37 dogs). MAE decreased from 15.79 to 14.33 on the recorded 0–100 rating (~9.2%), but large uncertainty and poor performance on low ratings rule out clinical use. No diagnostic model or working UI change.
+
+[Independent Ohio cohort: external observer-rating transfer test, errors and limitations](docs/ohio-rating-transfer.md).
+
+[Exploratory phase correction on the previously viewed Ohio cohort](docs/ohio-calibration-results.md): dog-equal MAE 12.82 → 9.10, but phase-only median 9.19; 0/39 estimates met the prespecified engineering precision gate. Not clinical validation.
+
+**Checkpoint complete.** [Research handoff, results, reproducibility and stop criteria](docs/research-handoff.md). The research branch is not a clinical release; main and production remain unchanged.
 
 ## Demo
 
@@ -199,7 +205,3 @@ The project is interested in partnerships with veterinary clinics for supervised
 ## License
 
 The source is public for review. See the [project license](LICENSE) for permissions and restrictions. Both named rights holders and the existing terms remain unchanged.
-
-[Independent Ohio cohort: external observer-rating transfer test, errors and limitations](docs/ohio-rating-transfer.md).
-
-[Exploratory phase correction on the previously viewed Ohio cohort](docs/ohio-calibration-results.md): dog-equal MAE 12.82 → 9.10, but phase-only median 9.19; 0/39 estimates met the prespecified engineering precision gate. Not clinical validation.
