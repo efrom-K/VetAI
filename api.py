@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel
 import joblib
 import tensorflow as tf
@@ -8,6 +8,7 @@ if not hasattr(np, 'int'):
 import pandas as pd
 from typing import Dict, List
 from inference import InferenceRunner
+from research.preflight import preflight
 
 # --- ИНИЦИАЛИЗАЦИЯ ---
 app = FastAPI(
@@ -22,11 +23,12 @@ PREPROCESSOR_PATH = 'full_preprocessor_v15.pkl'
 ENCODER_PATH = 'full_label_encoder_v15.pkl'
 FEATURES_PATH = 'full_feature_names_v15.pkl'
 
+training_features = ()
 try:
+    training_features = joblib.load(FEATURES_PATH)
     model = tf.keras.models.load_model(MODEL_PATH)
     preprocessor = joblib.load(PREPROCESSOR_PATH)
     label_encoder = joblib.load(ENCODER_PATH)
-    training_features = joblib.load(FEATURES_PATH)
     runner = InferenceRunner(model)
 except Exception as e:
     print(f"Критическая ошибка загрузки: {e}")
@@ -50,6 +52,14 @@ class DiagnosticResponse(BaseModel):
 @app.get("/")
 async def root():
     return {"status": "online", "model_version": "v15", "message": "VetAI API is running"}
+
+@app.post("/research/preflight")
+async def research_preflight(payload: object = Body(...)):
+    """Schema gate only: never calls the model or echoes arbitrary feature names."""
+    if not len(training_features):
+        raise HTTPException(status_code=503, detail="Feature schema unavailable")
+    return preflight(payload, set(training_features))
+
 
 @app.post("/predict", response_model=DiagnosticResponse)
 async def predict(request: DiagnosticRequest):

@@ -16,6 +16,12 @@
 
 > **Research alpha. Not for clinical use.** VetAI ranks model hypotheses for review. Its scores and explanations do not establish a diagnosis, replace a veterinarian, or demonstrate clinical validity.
 
+### External validation: Kaggle
+
+Five public veterinary datasets were screened. The two closest CSVs (10,000 and 431 records) do not provide both verified diagnoses and independent patient/source groups. We did **not** retrain v15 or report clinical accuracy from them. The optional `POST /research/preflight` checks whether input fields map to v15 before a research import; it does not predict. See the [audit, exact CSV hashes and reproduction commands](docs/kaggle-external-audit.md).
+
+On 23 December the release API was retested on an M2 CPU: **2.51 ms median / 2.84 ms p95** over loopback (100 calls, graph path; 18.77 / 19.86 ms legacy). All 42 synthetic parity fixtures matched. This reproduces the existing speed optimization; it is not an accuracy gain from Kaggle.
+
 ## Demo
 
 VetAI brings the case history, exam findings, ranked hypotheses, and a printable record into one workflow. The current demo interface is in Russian.
