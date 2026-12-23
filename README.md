@@ -199,3 +199,5 @@ The project is interested in partnerships with veterinary clinics for supervised
 ## License
 
 The source is public for review. See the [project license](LICENSE) for permissions and restrictions. Both named rights holders and the existing terms remain unchanged.
+
+[Independent Ohio cohort: external observer-rating transfer test, errors and limitations](docs/ohio-rating-transfer.md).

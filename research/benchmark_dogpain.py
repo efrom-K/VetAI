@@ -142,6 +142,16 @@ def boot_ci(delta):
     return [float(x) for x in np.quantile(values, [.025,.975])]
 
 
+def fit_fixed_ridge(xt, yt, wt):
+    pre = ColumnTransformer([
+        ("numeric", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), [0]),
+        ("category", OneHotEncoder(handle_unknown="ignore"), [1,2]),
+    ])
+    model = make_pipeline(pre, Ridge(alpha=10.0))
+    model.fit(xt, yt, ridge__sample_weight=wt)
+    return model
+
+
 def run(path):
     start = time.perf_counter()
     total, rows = load(path)
@@ -151,12 +161,7 @@ def run(path):
     ge, xe, ye, we = te
     assert not (set(gt) & set(gc) or set(gt) & set(ge) or set(gc) & set(ge))
     median = weighted_median(yt, wt)
-    pre = ColumnTransformer([
-        ("numeric", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), [0]),
-        ("category", OneHotEncoder(handle_unknown="ignore"), [1,2]),
-    ])
-    model = make_pipeline(pre, Ridge(alpha=10.0))
-    model.fit(xt, yt, ridge__sample_weight=wt)
+    model = fit_fixed_ridge(xt, yt, wt)
     predict = lambda x: np.clip(model.predict(x), 0, 100)
     base = np.full(len(ye), median)
     test = predict(xe)
