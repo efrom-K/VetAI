@@ -30,3 +30,7 @@ static/tmp/
 Карты-пациентов/
 *выписка*
 *medical_report*
+# Private research exports; use a separate restricted directory outside Git.
+*.parquet
+research/private/
+research/local_data/

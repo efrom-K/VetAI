@@ -24,6 +24,8 @@ On 23 December the release API was retested on an M2 CPU: **2.51 ms median / 2.8
 
 The [expanded academic survey](docs/veterinary-data-survey.md) identifies stronger candidates and reproduces a leakage audit on a real canine cohort (594 observations, 184 dogs). Random row-level splits reuse 82–96% of test dogs across training; grouping by animal removes that overlap. This is data-quality evidence, not a clinical metric.
 
+A separate [offline note-privacy prototype](docs/peteval-privacy-research.md) now measures candidate identifier masking using synthetic veterinary notes, with an adapter designed from the PetEVAL paper. It has not been evaluated on the gated PetEVAL records and is not an anonymity guarantee. No working model or UI changes.
+
 ## Demo
 
 VetAI brings the case history, exam findings, ranked hypotheses, and a printable record into one workflow. The current demo interface is in Russian.
