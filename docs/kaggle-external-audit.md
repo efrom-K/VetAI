@@ -13,6 +13,8 @@
 
 A licence permits specified uses; it is not evidence that labels are correct or that records are independent. “No eligible cohort among these five” is not a claim about all of Kaggle.
 
+Follow-up: [expanded academic and Kaggle survey](veterinary-data-survey.md), including a reproduced patient-leakage experiment on a real hospital cohort.
+
 ### Reproduce the two CSV summaries locally
 
 Download the original ZIPs from the links above. No Kaggle token, network or GPU is needed by these commands. The checker reads the named CSV member in memory, prints only aggregate counts, header and the CSV checksum, and never prints case records.
